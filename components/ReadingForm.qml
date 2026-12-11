@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -28,7 +29,7 @@ Item {
     readonly property var category: Model.category(categoryKey)
     readonly property real gap: Style.space(12)
     readonly property real third: (width - 2 * gap) / 3
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
 
     signal saved(var value)
     signal canceled()
@@ -201,7 +202,7 @@ Item {
                 from: Model.LIMITS.sys.min
                 to: Model.LIMITS.sys.max
                 value: form.sys
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 onModified: function (v) { form.sys = v }
             }
             NumberField {
@@ -211,7 +212,7 @@ Item {
                 from: Model.LIMITS.dia.min
                 to: Model.LIMITS.dia.max
                 value: form.dia
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 onModified: function (v) { form.dia = v }
             }
             NumberField {
@@ -221,7 +222,7 @@ Item {
                 from: Model.LIMITS.pulse.min
                 to: Model.LIMITS.pulse.max
                 value: form.pulse
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 onModified: function (v) { form.pulse = v }
             }
         }
@@ -265,7 +266,7 @@ Item {
                     text: form.initialAt.date
                     maximumLength: 10
                     placeholderText: 'YYYY-MM-DD'
-                    foreground: Color.popups.text
+                    foreground: Commons.Color.popups.text
                     validator: RegularExpressionValidator { regularExpression: /[0-9-]{0,10}/ }
                     onActiveFocusChanged: form.selectOnFocus(dateField)
                 }
@@ -279,7 +280,7 @@ Item {
                     text: form.initialAt.time
                     maximumLength: 5
                     placeholderText: 'HH:MM'
-                    foreground: Color.popups.text
+                    foreground: Commons.Color.popups.text
                     validator: RegularExpressionValidator { regularExpression: /[0-9:]{0,5}/ }
                     onActiveFocusChanged: form.selectOnFocus(timeField)
                 }
@@ -296,7 +297,7 @@ Item {
                 text: form.reading ? form.reading.note : ''
                 maximumLength: Model.LIMITS.noteMax
                 placeholderText: 'Optional, up to ' + Model.LIMITS.noteMax + ' characters'
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
             }
         }
 
@@ -304,7 +305,7 @@ Item {
             width: parent.width
             visible: form.errorText !== ''
             text: form.errorText
-            color: Color.urgent
+            color: Commons.Color.urgent
             wrapMode: Text.WordWrap
             elide: Text.ElideNone
         }
@@ -317,7 +318,7 @@ Item {
                 text: 'Cancel'
                 focusable: true
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 onClicked: form.canceled()
             }
             Button {
@@ -326,7 +327,7 @@ Item {
                 focusable: true
                 bordered: true
                 selected: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 onClicked: form.submit()
             }
         }
@@ -349,6 +350,6 @@ Item {
         radius: Style.cornerRadius + pad
         color: 'transparent'
         border.width: 2
-        border.color: Color.accent
+        border.color: Commons.Color.accent
     }
 }

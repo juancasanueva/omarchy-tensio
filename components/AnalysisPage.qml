@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import "../Model.js" as Model
 
 // Line chart, averages and category distribution for the selected range.
@@ -17,7 +18,7 @@ Item {
     readonly property var labels: Model.thinLabels(series.labels, Math.max(2, Math.floor(chartCard.width / Style.space(70))))
     readonly property var avg: Model.averages(filtered)
     readonly property var dist: Model.distribution(filtered)
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
 
     // Keyboard scrolling (j / k, Up / Down, PageUp / PageDown).
     function scrollBy(dy) {
@@ -127,7 +128,7 @@ Item {
                             PlainLabel { text: 'Avg SYS'; color: page.muted; font.pixelSize: Style.font.caption }
                             PlainLabel {
                                 text: page.avg.count ? String(page.avg.sys) : '—'
-                                color: page.avg.count ? Model.category(Model.categoryOf(page.avg.sys, page.avg.dia)).color : Color.popups.text
+                                color: page.avg.count ? Model.category(Model.categoryOf(page.avg.sys, page.avg.dia)).color : Commons.Color.popups.text
                                 font.pixelSize: Style.font.display
                                 font.bold: true
                             }

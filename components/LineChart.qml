@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // SYS / DIA / pulse line chart on a Canvas. `points` must already be
 // downsampled by the caller (Model.downsample, at most 400 points) and
@@ -9,7 +10,7 @@ Canvas {
 
     property var points: []
     property var labels: []
-    property color foreground: Color.popups.text
+    property color foreground: Commons.Color.popups.text
     property string fontFamily: Style.font.family
     property int fontSize: Style.font.caption
 

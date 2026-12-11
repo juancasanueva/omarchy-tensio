@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "../Model.js" as Model
 
 // Drop-down card listing the profiles (check on the active one) followed by
@@ -23,8 +24,8 @@ Card {
     readonly property int actionBase: shownProfiles.length
     readonly property int rowCount: shownProfiles.length + (activeId !== '' ? 3 : 1)
 
-    color: Color.popups.background
-    border.color: Util.alpha(Color.popups.text, 0.2)
+    color: Commons.Color.popups.background
+    border.color: Util.alpha(Commons.Color.popups.text, 0.2)
     implicitWidth: Style.space(260)
     implicitHeight: menuColumn.implicitHeight + Style.space(12)
 
@@ -35,16 +36,16 @@ Card {
         id: menuRow
         property string label: ''
         property string mark: ''
-        property color textColor: Color.popups.text
+        property color textColor: Commons.Color.popups.text
         property bool enabledRow: true
         property bool highlighted: false
         signal activated()
         width: menuColumn.width
         height: Style.space(30)
         radius: Style.space(6)
-        color: (rowArea.containsMouse && enabledRow) || highlighted ? Util.alpha(Color.popups.text, 0.08) : 'transparent'
+        color: (rowArea.containsMouse && enabledRow) || highlighted ? Util.alpha(Commons.Color.popups.text, 0.08) : 'transparent'
         border.width: highlighted ? 1 : 0
-        border.color: Color.accent
+        border.color: Commons.Color.accent
         opacity: enabledRow ? 1 : 0.45
 
         Text {
@@ -55,7 +56,7 @@ Card {
             anchors.verticalCenter: parent.verticalCenter
             width: Style.space(16)
             text: menuRow.mark
-            color: Color.accent
+            color: Commons.Color.accent
             font.family: Style.font.family
             font.pixelSize: Style.font.body
         }
@@ -104,7 +105,7 @@ Card {
             visible: menu.shownProfiles.length > 0
             width: parent.width
             height: 1
-            color: Util.alpha(Color.popups.text, 0.12)
+            color: Util.alpha(Commons.Color.popups.text, 0.12)
         }
 
         MenuRow {
@@ -125,7 +126,7 @@ Card {
             visible: menu.activeId !== ''
             label: 'Delete ' + menu.activeName
             highlighted: menu.cursorIndex === menu.actionBase + 2
-            textColor: Color.urgent
+            textColor: Commons.Color.urgent
             enabledRow: menu.canEdit
             onActivated: menu.deleteRequested()
         }

@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -23,7 +24,7 @@ Item {
     signal openFolderRequested(string path)
 
     readonly property var avg: Model.averages(readings)
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
     readonly property string rangeTitle: rangeKey === '7d' ? 'Last 7 days' : (rangeKey === '30d' ? 'Last 30 days' : 'All readings')
     readonly property string span: readings.length
         ? Model.formatDate(readings[0].at) + ' – ' + Model.formatDate(readings[readings.length - 1].at)
@@ -67,7 +68,7 @@ Item {
                     PlainLabel { text: 'Averages'; color: page.muted }
                     PlainLabel {
                         text: page.avg.count ? page.avg.sys + '/' + page.avg.dia + ' mmHg · ♥ ' + page.avg.pulse + ' bpm' : '—'
-                        color: page.avg.count ? Model.category(Model.categoryOf(page.avg.sys, page.avg.dia)).color : Color.popups.text
+                        color: page.avg.count ? Model.category(Model.categoryOf(page.avg.sys, page.avg.dia)).color : Commons.Color.popups.text
                     }
                 }
             }
@@ -79,14 +80,14 @@ Item {
             Button {
                 text: 'Export PDF'
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 opacity: page.busy || !page.canExport ? 0.5 : 1
                 onClicked: if (!page.busy && page.canExport) page.exportRequested('pdf')
             }
             Button {
                 text: 'Export CSV'
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 opacity: page.busy || !page.canExport ? 0.5 : 1
                 onClicked: if (!page.busy && page.canExport) page.exportRequested('csv')
             }
@@ -124,13 +125,13 @@ Item {
                     Button {
                         text: 'Open'
                         bordered: true
-                        foreground: Color.popups.text
+                        foreground: Commons.Color.popups.text
                         onClicked: page.openRequested(page.exportPath)
                     }
                     Button {
                         text: 'Open folder'
                         bordered: true
-                        foreground: Color.popups.text
+                        foreground: Commons.Color.popups.text
                         onClicked: page.openFolderRequested(page.exportPath)
                     }
                 }
@@ -141,7 +142,7 @@ Item {
             width: parent.width
             visible: !page.busy && page.exportError !== ''
             text: page.exportError
-            color: Color.urgent
+            color: Commons.Color.urgent
             wrapMode: Text.WordWrap
             elide: Text.ElideNone
             maximumLineCount: 4

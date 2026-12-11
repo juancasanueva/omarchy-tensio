@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -83,7 +84,7 @@ Item {
         wrapMode: Text.WordWrap
         elide: Text.ElideNone
         text: 'No readings yet. Use + to add the first one.'
-        color: Util.alpha(Color.popups.text, 0.6)
+        color: Util.alpha(Commons.Color.popups.text, 0.6)
     }
 
     ListView {
@@ -106,7 +107,7 @@ Item {
                 anchors.topMargin: Style.space(8)
                 visible: page.truncated
                 text: 'Showing the ' + page.maxRows + ' most recent of ' + page.readings.length + ' readings. Export a CSV for the full log.'
-                color: Util.alpha(Color.popups.text, 0.6)
+                color: Util.alpha(Commons.Color.popups.text, 0.6)
                 font.pixelSize: Style.font.caption
             }
         }
@@ -159,13 +160,13 @@ Item {
         height: width
         radius: width / 2
         visible: page.canEdit
-        color: addArea.containsMouse ? Qt.lighter(Color.accent, 1.15) : Color.accent
+        color: addArea.containsMouse ? Qt.lighter(Commons.Color.accent, 1.15) : Commons.Color.accent
 
         Text {
             textFormat: Text.PlainText
             anchors.centerIn: parent
             text: '+'
-            color: Color.popups.background
+            color: Commons.Color.popups.background
             font.family: Style.font.family
             font.pixelSize: Style.font.display
             font.bold: true
