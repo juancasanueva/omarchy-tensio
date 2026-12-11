@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Run every Tensio test suite from any working directory.
+set -euo pipefail
+
+cd "$(dirname "$0")/.."
+
+node tests/test_model.cjs
+/usr/bin/python3 -m unittest discover -s tests -p 'test_*.py'

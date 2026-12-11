@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -11,7 +12,7 @@ Rectangle {
 
     signal closeRequested()
 
-    readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+    readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
     // [{ name, rows: [{ keys, action }] }] in first-seen group order.
     readonly property var groups: {
         var out = []
@@ -32,7 +33,7 @@ Rectangle {
     function scrollPage(direction) { scrollBy(direction * Math.max(Style.space(48), flick.height * 0.9)) }
     function resetScroll() { flick.contentY = 0 }
 
-    color: Color.popups.background
+    color: Commons.Color.popups.background
 
     // Swallow clicks so the page underneath stays inert.
     MouseArea { anchors.fill: parent }
@@ -64,7 +65,7 @@ Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             text: 'Done'
             bordered: true
-            foreground: Color.popups.text
+            foreground: Commons.Color.popups.text
             onClicked: help.closeRequested()
         }
     }
@@ -119,7 +120,7 @@ Rectangle {
                                 PlainLabel {
                                     width: Math.round(shortcutRow.width * 0.42)
                                     text: shortcutRow.modelData.keys
-                                    color: Color.accent
+                                    color: Commons.Color.accent
                                     font.bold: true
                                     wrapMode: Text.WordWrap
                                     elide: Text.ElideNone

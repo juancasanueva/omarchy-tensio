@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 
 // 7 Days / 30 Days / All selector shared by the Analysis and Report pages.
@@ -15,7 +16,7 @@ ButtonGroup {
         { value: 'all', label: 'All' }
     ]
     value: rangeKey
-    foreground: Color.popups.text
+    foreground: Commons.Color.popups.text
     background: 'transparent'
     focusable: false
     onChanged: function (v) { selector.rangeSelected(v) }

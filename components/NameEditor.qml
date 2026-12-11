@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "../Model.js" as Model
 
@@ -42,7 +43,7 @@ Item {
 
         PlainLabel {
             text: editor.title
-            color: Util.alpha(Color.popups.text, 0.6)
+            color: Util.alpha(Commons.Color.popups.text, 0.6)
             font.pixelSize: Style.font.caption
             font.bold: true
         }
@@ -57,14 +58,14 @@ Item {
                 text: editor.initialText
                 maximumLength: Model.LIMITS.nameMax
                 placeholderText: 'Name'
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
             }
             Button {
                 id: cancelButton
                 visible: editor.showCancel
                 text: 'Cancel'
                 bordered: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 anchors.verticalCenter: field.verticalCenter
                 onClicked: editor.canceled()
             }
@@ -73,7 +74,7 @@ Item {
                 text: editor.confirmText
                 bordered: true
                 selected: true
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 anchors.verticalCenter: field.verticalCenter
                 onClicked: editor.submit()
             }
@@ -83,7 +84,7 @@ Item {
             width: parent.width
             visible: editor.errorText !== ''
             text: editor.errorText
-            color: Color.urgent
+            color: Commons.Color.urgent
             wrapMode: Text.WordWrap
             elide: Text.ElideNone
         }

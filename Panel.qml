@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 import "components"
@@ -712,8 +713,8 @@ Panel {
             focus: true
             clip: true
 
-            readonly property color fg: Color.popups.text
-            readonly property color muted: Util.alpha(Color.popups.text, 0.6)
+            readonly property color fg: Commons.Color.popups.text
+            readonly property color muted: Util.alpha(Commons.Color.popups.text, 0.6)
             // Height left for the page area once the header, banners and tab
             // bar are laid out, capped so the card fits on small screens.
             readonly property real chromeHeight: header.implicitHeight + (nameEditor.visible ? nameEditor.implicitHeight + mainColumn.spacing : 0)
@@ -766,9 +767,9 @@ Panel {
                     visible: message !== ''
                     implicitHeight: bannerRow.implicitHeight + Style.space(16)
                     radius: Math.max(6, Style.cornerRadius)
-                    color: Util.alpha(Color.urgent, 0.16)
+                    color: Util.alpha(Commons.Color.urgent, 0.16)
                     border.width: 1
-                    border.color: Util.alpha(Color.urgent, 0.6)
+                    border.color: Util.alpha(Commons.Color.urgent, 0.6)
 
                     Row {
                         id: bannerRow
@@ -791,7 +792,7 @@ Panel {
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.loadFailed ? 'Retry' : 'Dismiss'
                             bordered: true
-                            foreground: Color.popups.text
+                            foreground: Commons.Color.popups.text
                             onClicked: {
                                 if (root.loadFailed) root.reload()
                                 else root.saveError = ''
@@ -802,7 +803,7 @@ Panel {
 
                 PanelSeparator {
                     id: separator
-                    foreground: Color.popups.text
+                    foreground: Commons.Color.popups.text
                 }
 
                 Item {
@@ -957,12 +958,12 @@ Panel {
                                 width: parent.width * 0.6
                                 height: Style.space(2)
                                 radius: height / 2
-                                color: tabItem.selected ? Color.accent : 'transparent'
+                                color: tabItem.selected ? Commons.Color.accent : 'transparent'
                             }
                             PlainLabel {
                                 anchors.centerIn: parent
                                 text: tabItem.modelData
-                                color: tabItem.selected ? Color.accent : body.muted
+                                color: tabItem.selected ? Commons.Color.accent : body.muted
                                 font.bold: tabItem.selected
                             }
                             MouseArea {
@@ -987,7 +988,7 @@ Panel {
                             id: hintLabel
                             anchors.centerIn: parent
                             text: '[?] Shortcuts'
-                            color: hintArea.containsMouse ? Color.accent : body.muted
+                            color: hintArea.containsMouse ? Commons.Color.accent : body.muted
                             font.pixelSize: Style.font.caption
                         }
                         MouseArea {
@@ -1040,8 +1041,8 @@ Panel {
                 anchors.fill: parent
                 z: 20
                 cancelText: 'Cancel'
-                background: Color.popups.background
-                foreground: Color.popups.text
+                background: Commons.Color.popups.background
+                foreground: Commons.Color.popups.text
                 onConfirmed: root.resolveConfirm(true)
                 onCanceled: root.resolveConfirm(false)
             }

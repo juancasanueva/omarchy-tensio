@@ -177,6 +177,7 @@ Tensio installs no services, timers, hooks or packages, so nothing else remains.
 Requirements: Omarchy 4 shell (Quickshell), `/usr/bin/python3` (standard library only), Node.js for the model tests.
 
 ```bash
+tests/run                                       # every suite below except validate
 node tests/test_model.cjs                       # domain model (categories, ranges, averages, validation)
 /usr/bin/python3 -m unittest discover -s tests  # store helper and PDF writer
 omarchy plugin validate .                       # manifest schema check

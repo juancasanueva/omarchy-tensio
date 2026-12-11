@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Category distribution as six vertical bars with percent labels above and
 // the category labels below. `items` is Model.distribution() output.
@@ -7,7 +8,7 @@ Canvas {
     id: chart
 
     property var items: []
-    property color foreground: Color.popups.text
+    property color foreground: Commons.Color.popups.text
     property string fontFamily: Style.font.family
     property int fontSize: Style.font.caption
 

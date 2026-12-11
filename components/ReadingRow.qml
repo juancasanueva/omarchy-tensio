@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 import "../Model.js" as Model
 
 // One reading as a card: time and category on the left, SYS / DIA / pulse
@@ -12,7 +13,7 @@ Card {
     property bool selected: false
     readonly property string categoryKey: reading ? Model.categoryOf(reading.sys, reading.dia) : 'normal'
     readonly property color categoryColor: Model.category(categoryKey).color
-    readonly property color fg: Color.popups.text
+    readonly property color fg: Commons.Color.popups.text
     readonly property color muted: Util.alpha(fg, 0.6)
 
     signal editRequested()
@@ -21,7 +22,7 @@ Card {
     implicitHeight: content.implicitHeight + Style.space(20)
     color: hover.hovered || selected ? Util.alpha(fg, 0.1) : Util.alpha(fg, 0.06)
     border.width: selected ? 2 : 1
-    border.color: selected ? Color.accent : Util.alpha(fg, 0.08)
+    border.color: selected ? Commons.Color.accent : Util.alpha(fg, 0.08)
 
     HoverHandler { id: hover }
 
@@ -100,13 +101,13 @@ Card {
                 width: Style.space(28)
                 height: Style.space(28)
                 radius: width / 2
-                color: deleteArea.containsMouse ? Util.alpha(Color.urgent, 0.25) : 'transparent'
+                color: deleteArea.containsMouse ? Util.alpha(Commons.Color.urgent, 0.25) : 'transparent'
 
                 Text {
                     textFormat: Text.PlainText
                     anchors.centerIn: parent
                     text: '✕'
-                    color: deleteArea.containsMouse ? Color.urgent : row.muted
+                    color: deleteArea.containsMouse ? Commons.Color.urgent : row.muted
                     font.family: Style.font.family
                     font.pixelSize: Style.font.body
                 }
